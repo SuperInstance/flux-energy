@@ -38,7 +38,12 @@ fn circadian_night_generates_less_than_day() {
     let gen_day = pool_day.generate(&rhythm, 14);
     let gen_night = pool_night.generate(&rhythm, 3);
 
-    assert!(gen_day > gen_night, "Day generation ({}) should exceed night ({})", gen_day, gen_night);
+    assert!(
+        gen_day > gen_night,
+        "Day generation ({}) should exceed night ({})",
+        gen_day,
+        gen_night
+    );
 }
 
 /// Integration test: instinct engine triggers based on energy state.
@@ -108,12 +113,22 @@ fn can_afford_all_operations() {
     let costs = EnergyCosts::default();
 
     let ops = [
-        "perception", "arithmetic", "deliberation", "communication",
-        "memory_read", "memory_write", "instinct", "evolution",
+        "perception",
+        "arithmetic",
+        "deliberation",
+        "communication",
+        "memory_read",
+        "memory_write",
+        "instinct",
+        "evolution",
     ];
 
     for op in &ops {
-        assert!(pool.can_afford(&costs, op), "Should afford '{}' at full energy", op);
+        assert!(
+            pool.can_afford(&costs, op),
+            "Should afford '{}' at full energy",
+            op
+        );
     }
 
     // Drain to near zero
@@ -151,7 +166,10 @@ fn instinct_evolve_fires_periodically() {
     for i in 1..=50 {
         let reflexes = engine.evaluate(0.8, 0.0, 0.0, false, true);
         if i == 50 {
-            assert!(engine.is_firing(&reflexes, InstinctType::Evolve), "Evolve should fire at cycle 50");
+            assert!(
+                engine.is_firing(&reflexes, InstinctType::Evolve),
+                "Evolve should fire at cycle 50"
+            );
         }
     }
 }
