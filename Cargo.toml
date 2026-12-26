@@ -2,7 +2,12 @@
 name = "flux-energy"
 version = "0.1.0"
 edition = "2021"
-description = "ATP energy system for the FLUX VM"
+description = "ATP energy system for the FLUX VM: a Rust library modelling biological energy dynamics with circadian rhythm modulation, instinct-driven resource management and apoptosis signalling"
+license = "MIT"
+repository = "https://github.com/SuperInstance/flux-energy"
+readme = "README.md"
+keywords = ["atp", "circadian", "metabolism", "flux", "apoptosis"]
+categories = ["science", "simulation"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
