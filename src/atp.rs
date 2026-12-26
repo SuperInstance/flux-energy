@@ -17,7 +17,12 @@ pub struct AtpPool {
 
 impl AtpPool {
     pub fn new(max: f32, base: f32, peak: f32) -> Self {
-        Self { atp: max, max_atp: max, base_rate: base, peak_rate: peak }
+        Self {
+            atp: max,
+            max_atp: max,
+            base_rate: base,
+            peak_rate: peak,
+        }
     }
 
     pub fn consume(&mut self, cost: f32) -> EnergyResult {
@@ -25,7 +30,10 @@ impl AtpPool {
             self.atp -= cost;
             EnergyResult::Ok(cost)
         } else {
-            EnergyResult::Insufficient { needed: cost, available: self.atp }
+            EnergyResult::Insufficient {
+                needed: cost,
+                available: self.atp,
+            }
         }
     }
 
@@ -61,10 +69,15 @@ impl AtpPool {
 
     pub fn apoptosis_level(&self) -> ApoptosisLevel {
         let f = self.fraction();
-        if f <= 0.05 { ApoptosisLevel::Critical }
-        else if f <= 0.2 { ApoptosisLevel::Starving }
-        else if f <= 0.4 { ApoptosisLevel::LowEnergy }
-        else { ApoptosisLevel::None }
+        if f <= 0.05 {
+            ApoptosisLevel::Critical
+        } else if f <= 0.2 {
+            ApoptosisLevel::Starving
+        } else if f <= 0.4 {
+            ApoptosisLevel::LowEnergy
+        } else {
+            ApoptosisLevel::None
+        }
     }
 }
 

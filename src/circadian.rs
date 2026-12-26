@@ -7,11 +7,18 @@ pub struct CircadianRhythm {
     trough_mult: f32,
 }
 
-impl CircadianRhythm {
-    pub fn default() -> Self {
-        Self { peak_start: 8, peak_end: 20, peak_mult: 1.0, trough_mult: 0.2 }
+impl Default for CircadianRhythm {
+    fn default() -> Self {
+        Self {
+            peak_start: 8,
+            peak_end: 20,
+            peak_mult: 1.0,
+            trough_mult: 0.2,
+        }
     }
+}
 
+impl CircadianRhythm {
     pub fn multiplier(&self, hour: u8) -> f32 {
         let h = hour as f32;
         let ps = self.peak_start as f32;
@@ -39,7 +46,7 @@ impl CircadianRhythm {
 
     pub fn is_dreaming(&self, hour: u8) -> bool {
         // Dreaming in the deep trough: roughly 1-5 AM
-        hour >= 1 && hour <= 5
+        (1..=5).contains(&hour)
     }
 }
 
