@@ -26,7 +26,7 @@ impl AtpPool {
     }
 
     pub fn consume(&mut self, cost: f32) -> EnergyResult {
-        if cost <= self.atp {
+        if cost.is_finite() && cost >= 0.0 && cost <= self.atp {
             self.atp -= cost;
             EnergyResult::Ok(cost)
         } else {

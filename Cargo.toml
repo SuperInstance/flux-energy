@@ -1,6 +1,7 @@
 [package]
+documentation = "https://docs.rs/flux-energy"
 name = "flux-energy"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "ATP energy system for the FLUX VM: a Rust library modelling biological energy dynamics with circadian rhythm modulation, instinct-driven resource management and apoptosis signalling"
 license = "MIT"
